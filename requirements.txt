@@ -1,0 +1,8 @@
+langchain_groq
+langchain_community
+langgraph
+duckduckgo-search
+ddgs
+beautifulsoup4
+requests
+python-dotenv

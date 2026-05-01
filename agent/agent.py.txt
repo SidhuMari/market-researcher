@@ -1,0 +1,25 @@
+import os
+from langchain_groq import ChatGroq
+from langchain_core.messages import SystemMessage
+from langgraph.prebuilt import create_react_agent
+from agent.tools import web_search_tool, scrape_website
+from agent.prompt import system_instruction
+
+def create_agent():
+    api_key = os.getenv("GROQ_API_KEY")
+
+    llm = ChatGroq(
+        model="llama-3.1-8b-instant",
+        temperature=0,
+        api_key=api_key
+    )
+
+    system_message = SystemMessage(content=system_instruction)
+
+    agent = create_react_agent(
+        llm,
+        tools=[web_search_tool, scrape_website],
+        prompt=system_message
+    )
+
+    return agent

@@ -1,0 +1,17 @@
+from agent.agent import create_agent
+
+def run():
+    agent = create_agent()
+
+    company = input("Enter company name: ")
+
+    result = agent.invoke({
+        "messages": [("user", company)]
+    })
+
+    final_answer = result["messages"][-1].content
+    print("\n\n", final_answer)
+
+
+if __name__ == "__main__":
+    run()
